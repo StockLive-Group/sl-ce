@@ -35,7 +35,7 @@
 
 .sl-ce-table__description {
   margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   color: var(--sl-ce-color-text-muted);
   line-height: 1.4;
 }
@@ -63,7 +63,7 @@
 }
 
 .sl-ce-table__th {
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -91,7 +91,7 @@
   padding: var(--sl-ce-space-lg) var(--_sl-ce-table-px);
   text-align: center;
   color: var(--sl-ce-color-text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-table__tfoot .sl-ce-table__td {
@@ -103,8 +103,8 @@
 .sl-ce-table__badge {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: var(--sl-ce-radius-full);
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 600;
   line-height: 1.3;
   background: var(--sl-ce-color-track);
@@ -112,18 +112,18 @@
 }
 
 .sl-ce-table__badge--success {
-  background: color-mix(in srgb, #16a34a 14%, var(--sl-ce-color-surface));
-  color: #166534;
+  background: var(--sl-ce-color-success-light);
+  color: var(--sl-ce-color-success-fg);
 }
 
 .sl-ce-table__badge--warning {
-  background: color-mix(in srgb, #d97706 16%, var(--sl-ce-color-surface));
-  color: #92400e;
+  background: color-mix(in srgb, var(--sl-ce-color-warning) 16%, var(--sl-ce-color-surface));
+  color: var(--sl-ce-color-warning-fg);
 }
 
 .sl-ce-table__badge--danger {
-  background: color-mix(in srgb, #dc2626 14%, var(--sl-ce-color-surface));
-  color: #991b1b;
+  background: var(--sl-ce-color-danger-light);
+  color: var(--sl-ce-color-danger-fg);
 }
 
 .sl-ce-table__badge--muted {
@@ -207,15 +207,15 @@
 
 /* Row status washes (optional) */
 .sl-ce-table__row--success .sl-ce-table__td {
-  background: color-mix(in srgb, #16a34a 8%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-success) 8%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-table__row--warning .sl-ce-table__td {
-  background: color-mix(in srgb, #d97706 10%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-warning) 10%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-table__row--danger .sl-ce-table__td {
-  background: color-mix(in srgb, #dc2626 8%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-danger) 8%, var(--sl-ce-color-surface));
 }
 
 /* ── Sizes ──────────────────────────────────────────────── */

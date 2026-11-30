@@ -65,9 +65,9 @@
 .sl-ce-accordion__title {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 0.9375rem;
+  font-size: var(--sl-ce-font-size-body);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--sl-ce-line-height-body);
   color: var(--sl-ce-color-primary);
 }
 
@@ -90,7 +90,7 @@
 .sl-ce-accordion__panel {
   padding: var(--sl-ce-space-md) var(--sl-ce-accordion-trigger-px) var(--sl-ce-space-lg);
   color: var(--sl-ce-color-text-muted);
-  font-size: 0.95rem;
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-accordion__panel > :first-child {

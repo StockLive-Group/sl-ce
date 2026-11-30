@@ -3,6 +3,19 @@
    !important only on properties hosts commonly force on a / table / summary.
 */
 
+/* Apply the typeface to component roots, including standalone badges and buttons. */
+.sl-ce-tabs,
+.sl-ce-accordion,
+.sl-ce-table,
+.sl-ce-traits,
+.sl-ce-expand,
+.sl-ce-badge,
+.sl-ce-badge-group,
+.sl-ce-button,
+.sl-ce-button-group {
+  font-family: var(--sl-ce-font-family, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
 /* Soft local cascade root */
 .sl-ce-tabs,
 .sl-ce-accordion,
@@ -14,7 +27,8 @@
   box-sizing: border-box;
   max-width: 100%;
   color: var(--sl-ce-color-text, #021c45);
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: var(--sl-ce-line-height-body, 1.5rem);
   text-align: left;
   -webkit-text-size-adjust: 100%;
 }
@@ -119,8 +133,8 @@ a.sl-ce-tabs__tab:hover {
 
 /* Tabs — track / panel / open pill against host styles */
 .sl-ce-tabs {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-tabs .sl-ce-tabs__item {
@@ -139,11 +153,10 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-tabs .sl-ce-tabs__tab {
   grid-row: 1;
   list-style: none !important;
-  color: var(--sl-ce-color-text-muted, #555555) !important;
+  color: var(--sl-ce-color-text-muted, #4a6896) !important;
   background: transparent !important;
   border: none !important;
   font-weight: 500;
-  box-shadow: none;
 }
 
 .sl-ce-tabs .sl-ce-tabs__tab::-webkit-details-marker {
@@ -161,14 +174,14 @@ a.sl-ce-tabs__tab:hover {
   color: #021c45 !important;
   color: var(--sl-ce-color-primary, #021c45) !important;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px #0a0d1408);
 }
 
 .sl-ce-tabs .sl-ce-tabs__panel {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
   color: var(--sl-ce-color-text, #021c45);
 }
 
@@ -182,37 +195,37 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-accordion.sl-ce-accordion--bordered {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
-  border-radius: 0.5rem !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
+  border-radius: var(--sl-ce-radius-track, 0.5rem) !important;
   overflow: hidden;
 }
 
 .sl-ce-accordion.sl-ce-accordion--separated .sl-ce-accordion__item {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
 }
 
 .sl-ce-accordion .sl-ce-accordion__trigger:hover,
 .sl-ce-accordion .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-expand.sl-ce-expand--bordered {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
-  border-radius: 0.5rem !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
+  border-radius: var(--sl-ce-radius-track, 0.5rem) !important;
   overflow: hidden;
 }
 
 .sl-ce-expand.sl-ce-expand--bordered > .sl-ce-expand__trigger {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-accordion .sl-ce-accordion__trigger,
@@ -235,7 +248,7 @@ a.sl-ce-tabs__tab:hover {
 }
 
 .sl-ce-expand .sl-ce-expand__trigger:hover {
-  color: var(--sl-ce-color-secondary, #cd7854) !important;
+  color: var(--sl-ce-color-secondary-fg) !important;
 }
 
 /* Tables — hosts often force borders / widths / striped rows */
@@ -259,7 +272,7 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__grid,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__th,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__td {
-  border-color: var(--sl-ce-color-border, #e5e7eb);
+  border-color: var(--sl-ce-color-border, #e1e4ea);
 }
 
 /* Badge / button atoms against host a/button rules */
@@ -269,7 +282,7 @@ span.sl-ce-badge,
   text-decoration: none !important;
   color: var(--_sl-ce-badge-fg, #ffffff) !important;
   background: var(--_sl-ce-badge-bg, #021c45) !important;
-  border-color: var(--_sl-ce-badge-border, #021c45) !important;
+  border-color: var(--_sl-ce-badge-text, #021c45) !important;
 }
 
 a.sl-ce-button,
@@ -291,25 +304,25 @@ button.sl-ce-button:hover,
 /* Soft / outline / ghost / link variants — restore after solid !important above */
 .sl-ce-badge.sl-ce-badge--outline {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
-  border-color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
+  border-color: var(--_sl-ce-badge-text, #021c45) !important;
 }
 
 .sl-ce-badge.sl-ce-badge--ghost {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-badge.sl-ce-badge--soft {
-  background: color-mix(in srgb, var(--_sl-ce-badge-bg, #021c45) 14%, #ffffff) !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  background: var(--_sl-ce-badge-soft-bg) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-badge.sl-ce-badge--link {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
   text-decoration: underline !important;
   text-underline-offset: 0.15em;
@@ -317,49 +330,26 @@ button.sl-ce-button:hover,
 
 .sl-ce-button.sl-ce-button--outline {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: var(--_sl-ce-btn-border, #021c45) !important;
 }
 
 .sl-ce-button.sl-ce-button--ghost {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-button.sl-ce-button--soft {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg, #021c45) 12%, #ffffff) !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-button.sl-ce-button--link {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
-}
-
-/* Soft badge colour fg overrides used in partials */
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--primary {
-  color: var(--sl-ce-color-primary, #021c45) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--success {
-  color: var(--sl-ce-color-success-fg, #166534) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--danger {
-  color: var(--sl-ce-color-danger-fg, #991b1b) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--warning {
-  color: var(--sl-ce-color-warning-fg, #92400e) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--info {
-  color: var(--sl-ce-color-info-fg, #075985) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--secondary {
-  color: color-mix(in srgb, var(--sl-ce-color-secondary, #cd7854) 70%, #000) !important;
-}
-.sl-ce-badge.sl-ce-badge--link.sl-ce-badge--secondary {
-  color: var(--sl-ce-color-secondary, #cd7854) !important;
 }
 
 /* Traits rank chips (already !important in traits.css — reinforce fg) */

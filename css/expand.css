@@ -13,14 +13,14 @@
 .sl-ce-expand__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0;
+  gap: var(--sl-ce-space-sm);
+  padding: var(--sl-ce-space-xs) 0;
   list-style: none;
   cursor: pointer;
   color: var(--sl-ce-color-primary);
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--sl-ce-line-height-small);
   user-select: none;
 }
 
@@ -158,7 +158,7 @@
 
 .sl-ce-expand--button > .sl-ce-expand__trigger {
   display: inline-flex;
-  padding: 0.5rem 0.9rem;
+  padding: var(--sl-ce-space-sm) var(--sl-ce-space-md);
   border: 1px solid var(--sl-ce-color-border);
   border-radius: var(--sl-ce-radius-pill);
   background: var(--sl-ce-color-surface);

@@ -19,15 +19,7 @@
 
   <h1 class="demo__title">Content Elements variants</h1>
   <p class="demo__lede">
-    CSS-only <code>sl-ce</code> components. Structure mirrors Kuickr plans
-    (<code>tokens</code> / <code>tabs</code> / <code>accordion</code> / <code>table</code> / <code>traits</code> / <code>expand</code> / <code>badge</code> / <code>button</code>).
-    Visuals follow
-    <a href="https://rapidrails.cc/docs/accordion" target="_blank" rel="noopener">RapidRailsUI</a>
-    (accordion),
-    <a href="https://rapidrails.cc/docs/table" target="_blank" rel="noopener">table</a>,
-    <a href="https://rapidrails.cc/docs/badge" target="_blank" rel="noopener">badge</a>, and
-    <a href="https://rapidrails.cc/docs/button" target="_blank" rel="noopener">button</a>
-    with StockLive colours. Markup partials live under <code>partials/</code>.
+    StockLive Content Elements use the StockLive design foundations. Copy the HTML from <code>partials/</code>.
   </p>
 
   <nav class="demo__toc" aria-label="On this page">
@@ -721,7 +713,7 @@
         <span class="sl-ce-expand__chevron" aria-hidden="true"></span>
       </summary>
       <div class="sl-ce-expand__panel">
-        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: #555;">
+        <p style="margin: 0 0 1rem; font-size: var(--sl-ce-font-size-small); color: var(--sl-ce-color-text-muted);">
           Tuck long tables and notes behind expand so the lot card stays short.
         </p>
         <div class="sl-ce-table sl-ce-table--bordered sl-ce-table--rounded sl-ce-table--sm">
@@ -757,7 +749,7 @@
   <section class="demo__section" id="badge-default">
     <p class="demo__section-label">Badge</p>
     <h2 class="demo__section-title">Variants &amp; lot accreditations</h2>
-    <p class="demo__section-desc">RRUI-aligned · solid / outline / ghost / soft / link · partials: <code>partials/badge/</code></p>
+    <p class="demo__section-desc">solid / outline / ghost / soft / link · partials: <code>partials/badge/</code></p>
     <p class="demo__section-desc" style="margin-top:-0.5rem;">Variants</p>
     <div class="sl-ce-badge-group" style="margin-bottom: 1rem;">
       <span class="sl-ce-badge sl-ce-badge--solid sl-ce-badge--primary sl-ce-badge--sm">Solid</span>
@@ -788,7 +780,7 @@
   <section class="demo__section" id="button-default">
     <p class="demo__section-label">Button</p>
     <h2 class="demo__section-title">Variants</h2>
-    <p class="demo__section-desc">RRUI-aligned · solid / outline / ghost / soft / link · partial: <code>partials/button/default.html</code></p>
+    <p class="demo__section-desc">solid / outline / ghost / soft / link · partial: <code>partials/button/default.html</code></p>
     <div class="sl-ce-button-group" style="margin-bottom: 1rem;">
       <a class="sl-ce-button sl-ce-button--solid sl-ce-button--primary sl-ce-button--sm sl-ce-button--rounded" href="https://rapidrails.cc/docs/button" target="_blank" rel="noopener noreferrer">Solid</a>
       <a class="sl-ce-button sl-ce-button--outline sl-ce-button--primary sl-ce-button--sm sl-ce-button--rounded" href="https://rapidrails.cc/docs/button" target="_blank" rel="noopener noreferrer">Outline</a>

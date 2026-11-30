@@ -16,8 +16,8 @@ css/
   table.css               # .sl-ce-table* + variants
   traits.css              # .sl-ce-traits* (EBV percentile profile)
   expand.css              # .sl-ce-expand* (show more)
-  badge.css               # .sl-ce-badge* (RRUI-aligned)
-  button.css              # .sl-ce-button* (RRUI-aligned)
+  badge.css               # .sl-ce-badge*
+  button.css              # .sl-ce-button*
   host.css                # Nextlot / Froala isolation (load last)
   content-elements.css    # shippable @import entry
   demo.css                # preview chrome only (not shipped)
@@ -36,7 +36,25 @@ index.html                # stacked variants gallery
 lot-*.html                # lot-row context demos
 ```
 
-**Nextlot / Froala:** see [docs/content-elements/froala-nextlot-constraints.md](docs/content-elements/froala-nextlot-constraints.md) — tabs use exclusive `<details name>` because the sanitiser strips `id`, `nav`, `section`, `label`, and `input`.
+## StockLive foundations audit
+
+The shared CSS applies the [StockLive Website Handover foundations](https://www.figma.com/design/EugbJpGcHOZzjuFyDR4oGx/Stocklive-Website---Handover?node-id=12-752) to all seven component families.
+
+| Component | Foundation alignment |
+|-----------|----------------------|
+| Tabs | Neutral 50 track, Neutral 200 panel border, XS shadow, 14px controls and 16px panel text |
+| Accordion | Neutral surfaces and dividers, 16px trigger and panel text, 12px by 16px trigger padding |
+| Table | Shared text and borders, 14px default body text, StockLive row statuses |
+| Traits | StockLive typography and Neutral 50 bar track. Trait-specific hues carry domain meaning. |
+| Expand | Shared disclosure colours, 14px trigger text and spacing tokens |
+| Badge | StockLive brand and status colours, readable foregrounds, rounded and full-radius tokens |
+| Button | StockLive brand and status colours, readable foregrounds and shared radius tokens |
+
+Midnight Blue, Clay, White, and the existing 6px and 8px corner radii matched Figma. The library now uses Plus Jakarta Sans, muted Midnight Blue, Neutral 50 and Neutral 200. The existing variants and HTML contracts are available to their callers.
+
+The catalogue bundle resolves the font at `../fonts/plus-jakarta-sans.woff2` relative to its CSS URL. Serve that file at the corresponding location when packaging the stylesheet. The font falls back to system sans-serif. [Plus Jakarta Sans upstream and licence](https://github.com/tokotype/PlusJakartaSans/tree/163c006f)
+
+See [NextLot editor support](docs/content-elements/froala-nextlot-constraints.md) for the reported production markup support and the next validation pass.
 
 ## Pages
 
@@ -95,7 +113,7 @@ Set `--sl-ce-percentile` (0–100) on each `.sl-ce-traits__item`. Top% badge ≈
 
 ## Badge
 
-RRUI-aligned ([docs](https://rapidrails.cc/docs/badge)). Use `<span>` for static labels or `<a target="_blank" rel="noopener noreferrer">` for link badges.
+Use `<span>` for static labels or `<a target="_blank" rel="noopener noreferrer">` for link badges.
 
 | Class | Look |
 |-------|------|
@@ -107,7 +125,7 @@ RRUI-aligned ([docs](https://rapidrails.cc/docs/badge)). Use `<span>` for static
 
 ## Button
 
-RRUI-aligned ([docs](https://rapidrails.cc/docs/button)). Prefer `<a>` for navigation with `target="_blank" rel="noopener noreferrer"` for external destinations.
+Prefer `<a>` for navigation with `target="_blank" rel="noopener noreferrer"` for external destinations.
 
 | Class | Look |
 |-------|------|

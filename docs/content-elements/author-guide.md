@@ -5,14 +5,14 @@ StockLive ships **`stocklive-content-elements.css`**. Nextlot loads it on pages 
 **Namespace:** `sl-ce`  
 **Demo gallery:** https://stocklive-group.github.io/sl-ce/  
 **Repo:** https://github.com/StockLive-Group/sl-ce  
-**Froala / Nextlot constraints (why):** [froala-nextlot-constraints.md](froala-nextlot-constraints.md)  
+**Froala / NextLot editor support:** [froala-nextlot-constraints.md](froala-nextlot-constraints.md)
 **Specs:** [01 tabs](../plans/content-elements/01-tabs.md) · [02 accordion](../plans/content-elements/02-accordion.md) · [03 table](../plans/content-elements/03-table.md) · [04 traits](../plans/content-elements/04-traits.md) · [05 expand](../plans/content-elements/05-expand.md) · [06 badge](../plans/content-elements/06-badge.md) · [07 button](../plans/content-elements/07-button.md)
 
 ---
 
 ## Tabs
 
-Froala/Nextlot strips `id`, `<nav>`, `<section>`, `<label>`, and `<input>`, so tabs use **exclusive `<details name>`** (same tags as accordion — already allowed).
+Tabs use **exclusive `<details name>`**. The browser handles the disclosure state and CSS positions the open panel.
 
 ### Copy-paste
 
@@ -43,7 +43,7 @@ Froala/Nextlot strips `id`, `<nav>`, `<section>`, `<label>`, and `<input>`, so t
 
 1. **Unique `name=`** on every `<details>` in the group (prefix by lot, e.g. `lot-42-tabs`) so only one tab is open.
 2. Put **`open`** on the default item.
-3. Prefer **`div` / `details` / `summary`** — avoid `nav`, `section`, `id`, `label`, and `input` (Nextlot strips them).
+3. Use a wrapper with `class="sl-ce-tabs"`. Keep each `summary` as the first child of its `details`.
 4. Do not add “active” classes — CSS handles open state.
 
 ### Gotchas
