@@ -2,6 +2,14 @@
    Defined on :root / html AND every component root so vars resolve even when
    a host (e.g. Nextlot) strips, scopes, or isolates :root custom properties.
 */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root,
 html,
 .sl-ce-tabs,
@@ -13,33 +21,43 @@ html,
 .sl-ce-badge-group,
 .sl-ce-button,
 .sl-ce-button-group {
+  /* StockLive Website Handover — Foundations */
+  --sl-ce-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sl-ce-font-size-body: 1rem;
+  --sl-ce-line-height-body: 1.5rem;
+  --sl-ce-font-size-small: 0.875rem;
+  --sl-ce-line-height-small: 1.25rem;
+  --sl-ce-font-size-label: 0.75rem;
+  --sl-ce-line-height-label: 1rem;
   --sl-ce-color-primary: #021c45;
   --sl-ce-color-secondary: #cd7854;
-  --sl-ce-color-track: #edf2f7;
+  --sl-ce-color-track: #f5f7fa;
   --sl-ce-color-surface: #ffffff;
-  --sl-ce-color-border: #e5e7eb;
+  --sl-ce-color-border: #e1e4ea;
   --sl-ce-color-text: #021c45;
-  --sl-ce-color-text-muted: #555555;
+  --sl-ce-color-text-muted: #4a6896;
+  --sl-ce-radius-full: 999px;
   --sl-ce-radius-track: 0.5rem;
   --sl-ce-radius-pill: 0.375rem;
-  --sl-ce-shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --sl-ce-shadow-pill: 0 1px 2px #0a0d1408;
   --sl-ce-shadow-panel: none;
   --sl-ce-space-xs: 0.25rem;
   --sl-ce-space-sm: 0.5rem;
+  --sl-ce-space-3: 0.75rem;
   --sl-ce-space-md: 1rem;
   --sl-ce-space-lg: 1.25rem;
   --sl-ce-focus-ring: 0 0 0 3px rgba(2, 28, 69, 0.25);
-  --sl-ce-accordion-trigger-py: 0.85rem;
+  --sl-ce-accordion-trigger-py: var(--sl-ce-space-3);
   --sl-ce-accordion-trigger-px: 1rem;
-  --sl-ce-table-cell-py: 0.75rem;
-  --sl-ce-table-cell-px: 1rem;
-  --sl-ce-table-font-size: 0.875rem;
+  --sl-ce-table-cell-py: var(--sl-ce-space-3);
+  --sl-ce-table-cell-px: var(--sl-ce-space-md);
+  --sl-ce-table-font-size: var(--sl-ce-font-size-small);
   --sl-ce-table-stripe: color-mix(in srgb, var(--sl-ce-color-track) 70%, var(--sl-ce-color-surface));
   --sl-ce-table-sticky-max-height: 16rem;
-  --sl-ce-table-hint-bg: #d7e8f2;
-  --sl-ce-table-bar-track: #f3f4f6;
-  --sl-ce-table-bar-grid: #c5c9ce;
-  --sl-ce-table-bar-mid: #1a1a1a;
+  --sl-ce-table-hint-bg: #d8eef9;
+  --sl-ce-table-bar-track: #f5f7fa;
+  --sl-ce-table-bar-grid: #e1e4ea;
+  --sl-ce-table-bar-mid: #0a0a0a;
   --sl-ce-table-bar-calving: #e0c23a;
   --sl-ce-table-bar-growth: #2f6b3c;
   --sl-ce-table-bar-maternal: #c44d8a;
@@ -49,15 +67,20 @@ html,
   --sl-ce-table-bar-carcase: #2aa3c4;
   --sl-ce-table-bar-structure: #c4a06a;
   --sl-ce-table-bar-index: #d63d8f;
-  /* Semantic palette (RRUI-aligned) */
-  --sl-ce-color-success: #16a34a;
-  --sl-ce-color-success-fg: #166534;
-  --sl-ce-color-danger: #dc2626;
+  /* StockLive status and accent colours with readable foregrounds. */
+  --sl-ce-color-on-accent: #0a0a0a;
+  --sl-ce-color-secondary-fg: color-mix(in srgb, #b65b35 82%, #0a0a0a);
+  --sl-ce-color-success-light: #e0faec;
+  --sl-ce-color-danger-light: #ffebec;
+  --sl-ce-color-info-light: #f0f9fd;
+  --sl-ce-color-success: #1a7544;
+  --sl-ce-color-success-fg: #1a7544;
+  --sl-ce-color-danger: #e93544;
   --sl-ce-color-danger-fg: #991b1b;
-  --sl-ce-color-warning: #d97706;
+  --sl-ce-color-warning: #f6b51e;
   --sl-ce-color-warning-fg: #92400e;
-  --sl-ce-color-info: #0284c7;
-  --sl-ce-color-info-fg: #075985;
-  --sl-ce-btn-radius: 0.375rem;
-  --sl-ce-badge-radius: 999px;
+  --sl-ce-color-info: #b6dff3;
+  --sl-ce-color-info-fg: #344c66;
+  --sl-ce-btn-radius: var(--sl-ce-radius-pill);
+  --sl-ce-badge-radius: var(--sl-ce-radius-full);
 }

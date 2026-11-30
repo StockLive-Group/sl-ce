@@ -1,5 +1,5 @@
 /* sl-ce-tabs — CSS-only exclusive <details name> tabs
-   Froala/Nextlot-safe: no id, nav, section, label, or input.
+   Native disclosure behavior works with details, summary, name and open.
    Unique name= per group (e.g. name="lot-1-tabs"). Put open on the default item.
 
    Layout: display:contents lifts summaries + ::details-content into the parent
@@ -17,7 +17,7 @@
   margin: 0;
   padding: var(--sl-ce-space-xs, 0.25rem);
   color: var(--sl-ce-color-text, #021c45);
-  background: var(--sl-ce-color-track, #edf2f7);
+  background: var(--sl-ce-color-track, #f5f7fa);
   border-radius: var(--sl-ce-radius-track, 0.5rem);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -45,15 +45,15 @@
   grid-row: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.55rem 1rem;
+  gap: var(--sl-ce-space-xs);
+  padding: var(--sl-ce-space-sm) var(--sl-ce-space-md);
   list-style: none;
   border-radius: var(--sl-ce-radius-pill, 0.375rem);
-  color: var(--sl-ce-color-text-muted, #555555);
+  color: var(--sl-ce-color-text-muted, #4a6896);
   background: transparent;
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: var(--sl-ce-line-height-small);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -84,7 +84,8 @@
 }
 
 .sl-ce-tabs__tab:focus-visible {
-  box-shadow: var(--sl-ce-focus-ring, 0 0 0 3px rgba(2, 28, 69, 0.25));
+  outline: 2px solid var(--sl-ce-color-text-muted, #4a6896);
+  outline-offset: -2px;
   color: var(--sl-ce-color-text, #021c45);
 }
 
@@ -92,7 +93,7 @@
   background: var(--sl-ce-color-surface, #ffffff);
   color: var(--sl-ce-color-primary, #021c45);
   font-weight: 600;
-  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px rgba(0, 0, 0, 0.08));
+  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px #0a0d1408);
 }
 
 .sl-ce-tabs__panel {
@@ -103,11 +104,11 @@
   margin: 0;
   padding: var(--sl-ce-space-lg, 1.25rem);
   background: var(--sl-ce-color-surface, #ffffff);
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb);
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea);
   border-radius: var(--sl-ce-radius-track, 0.5rem);
   box-shadow: var(--sl-ce-shadow-panel, none);
-  color: var(--sl-ce-color-text-muted, #555555);
-  font-size: 0.95rem;
+  color: var(--sl-ce-color-text-muted, #4a6896);
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-tabs__item:not([open]) > .sl-ce-tabs__panel {
@@ -116,15 +117,16 @@
 
 .sl-ce-tabs__panel h4 {
   margin: 0 0 0.75rem;
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
+  line-height: var(--sl-ce-line-height-label);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--sl-ce-color-text-muted, #555555);
+  color: var(--sl-ce-color-text-muted, #4a6896);
 }
 
 .sl-ce-tabs__panel p {
   margin: 0;
-  color: var(--sl-ce-color-text-muted, #555555);
-  font-size: 0.95rem;
+  color: var(--sl-ce-color-text-muted, #4a6896);
+  font-size: var(--sl-ce-font-size-body);
 }

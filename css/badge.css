@@ -1,4 +1,4 @@
-/* sl-ce-badge — RRUI-inspired status / metadata labels
+/* sl-ce-badge — status / metadata labels
    Variants: --solid (default) | --outline | --ghost | --soft | --link
    Colors:   --primary (default) | --secondary | --success | --danger | --warning | --info
    Sizes:    --xs (default) | --sm | --base | --md | --lg
@@ -15,11 +15,13 @@
 
 .sl-ce-badge {
   --_sl-ce-badge-bg: var(--sl-ce-color-primary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-primary);
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-primary);
   --_sl-ce-badge-py: 0.15rem;
   --_sl-ce-badge-px: 0.5rem;
   --_sl-ce-badge-fs: 0.6875rem;
+  --_sl-ce-badge-soft-bg: color-mix(in srgb, var(--_sl-ce-badge-bg) 14%, var(--sl-ce-color-surface));
   --_sl-ce-badge-radius: var(--sl-ce-badge-radius);
 
   display: inline-flex;
@@ -66,37 +68,45 @@ a.sl-ce-badge:focus-visible {
 
 .sl-ce-badge--primary {
   --_sl-ce-badge-bg: var(--sl-ce-color-primary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-primary);
 }
 
 .sl-ce-badge--secondary {
   --_sl-ce-badge-bg: var(--sl-ce-color-secondary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-secondary-fg);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-secondary);
 }
 
 .sl-ce-badge--success {
   --_sl-ce-badge-bg: var(--sl-ce-color-success);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-success-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-success-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-success);
 }
 
 .sl-ce-badge--danger {
   --_sl-ce-badge-bg: var(--sl-ce-color-danger);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-danger-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-danger-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-danger);
 }
 
 .sl-ce-badge--warning {
   --_sl-ce-badge-bg: var(--sl-ce-color-warning);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-warning-fg);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-warning);
 }
 
 .sl-ce-badge--info {
   --_sl-ce-badge-bg: var(--sl-ce-color-info);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-info-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-info-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-info);
 }
 
@@ -110,51 +120,27 @@ a.sl-ce-badge:focus-visible {
 
 .sl-ce-badge--outline {
   background: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   border-color: var(--_sl-ce-badge-border);
 }
 
 .sl-ce-badge--ghost {
   background: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   border-color: transparent;
 }
 
 .sl-ce-badge--soft {
-  background: color-mix(in srgb, var(--_sl-ce-badge-bg) 14%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-badge-border);
+  background: var(--_sl-ce-badge-soft-bg);
+  color: var(--_sl-ce-badge-text);
   border-color: transparent;
-}
-
-.sl-ce-badge--soft.sl-ce-badge--success {
-  color: var(--sl-ce-color-success-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--danger {
-  color: var(--sl-ce-color-danger-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--warning {
-  color: var(--sl-ce-color-warning-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--info {
-  color: var(--sl-ce-color-info-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--primary {
-  color: var(--sl-ce-color-primary);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--secondary {
-  color: color-mix(in srgb, var(--sl-ce-color-secondary) 70%, #000);
 }
 
 /* Link variant — text treatment; still a badge-sized chip when soft border needed */
 .sl-ce-badge--link {
   background: transparent;
   border-color: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   padding-inline: 0.15rem;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -212,7 +198,7 @@ a.sl-ce-badge--ghost:hover {
 /* ── Shapes ─────────────────────────────────────────────── */
 
 .sl-ce-badge--pill {
-  --_sl-ce-badge-radius: 999px;
+  --_sl-ce-badge-radius: var(--sl-ce-radius-full);
 }
 
 .sl-ce-badge--rounded {

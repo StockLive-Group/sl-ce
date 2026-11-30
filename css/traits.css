@@ -21,7 +21,7 @@
 
 .sl-ce-traits__description {
   margin: 0 0 0.85rem;
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   color: var(--sl-ce-color-text-muted);
   line-height: 1.4;
 }
@@ -76,14 +76,14 @@
 }
 
 .sl-ce-traits__name {
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 700;
   color: var(--sl-ce-color-primary);
   line-height: 1.25;
 }
 
 .sl-ce-traits__ebv {
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 500;
   color: var(--sl-ce-color-text-muted);
   line-height: 1.25;
@@ -102,7 +102,7 @@
   width: 100%;
   height: 0.55rem;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sl-ce-radius-full);
   background: var(--sl-ce-table-bar-track);
 }
 
@@ -117,7 +117,7 @@
 
 .sl-ce-traits__perc {
   margin: 0.25rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 500;
   color: var(--sl-ce-color-text-muted);
   line-height: 1.2;
@@ -125,7 +125,7 @@
 
 /* Optional accuracy chip */
 .sl-ce-traits__acc {
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   color: var(--sl-ce-color-text-muted);
 }
 

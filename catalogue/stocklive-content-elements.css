@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root,
 html,
 .sl-ce-tabs,
@@ -9,33 +17,43 @@ html,
 .sl-ce-badge-group,
 .sl-ce-button,
 .sl-ce-button-group {
+
+  --sl-ce-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sl-ce-font-size-body: 1rem;
+  --sl-ce-line-height-body: 1.5rem;
+  --sl-ce-font-size-small: 0.875rem;
+  --sl-ce-line-height-small: 1.25rem;
+  --sl-ce-font-size-label: 0.75rem;
+  --sl-ce-line-height-label: 1rem;
   --sl-ce-color-primary: #021c45;
   --sl-ce-color-secondary: #cd7854;
-  --sl-ce-color-track: #edf2f7;
+  --sl-ce-color-track: #f5f7fa;
   --sl-ce-color-surface: #ffffff;
-  --sl-ce-color-border: #e5e7eb;
+  --sl-ce-color-border: #e1e4ea;
   --sl-ce-color-text: #021c45;
-  --sl-ce-color-text-muted: #555555;
+  --sl-ce-color-text-muted: #4a6896;
+  --sl-ce-radius-full: 999px;
   --sl-ce-radius-track: 0.5rem;
   --sl-ce-radius-pill: 0.375rem;
-  --sl-ce-shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --sl-ce-shadow-pill: 0 1px 2px #0a0d1408;
   --sl-ce-shadow-panel: none;
   --sl-ce-space-xs: 0.25rem;
   --sl-ce-space-sm: 0.5rem;
+  --sl-ce-space-3: 0.75rem;
   --sl-ce-space-md: 1rem;
   --sl-ce-space-lg: 1.25rem;
   --sl-ce-focus-ring: 0 0 0 3px rgba(2, 28, 69, 0.25);
-  --sl-ce-accordion-trigger-py: 0.85rem;
+  --sl-ce-accordion-trigger-py: var(--sl-ce-space-3);
   --sl-ce-accordion-trigger-px: 1rem;
-  --sl-ce-table-cell-py: 0.75rem;
-  --sl-ce-table-cell-px: 1rem;
-  --sl-ce-table-font-size: 0.875rem;
+  --sl-ce-table-cell-py: var(--sl-ce-space-3);
+  --sl-ce-table-cell-px: var(--sl-ce-space-md);
+  --sl-ce-table-font-size: var(--sl-ce-font-size-small);
   --sl-ce-table-stripe: color-mix(in srgb, var(--sl-ce-color-track) 70%, var(--sl-ce-color-surface));
   --sl-ce-table-sticky-max-height: 16rem;
-  --sl-ce-table-hint-bg: #d7e8f2;
-  --sl-ce-table-bar-track: #f3f4f6;
-  --sl-ce-table-bar-grid: #c5c9ce;
-  --sl-ce-table-bar-mid: #1a1a1a;
+  --sl-ce-table-hint-bg: #d8eef9;
+  --sl-ce-table-bar-track: #f5f7fa;
+  --sl-ce-table-bar-grid: #e1e4ea;
+  --sl-ce-table-bar-mid: #0a0a0a;
   --sl-ce-table-bar-calving: #e0c23a;
   --sl-ce-table-bar-growth: #2f6b3c;
   --sl-ce-table-bar-maternal: #c44d8a;
@@ -45,17 +63,22 @@ html,
   --sl-ce-table-bar-carcase: #2aa3c4;
   --sl-ce-table-bar-structure: #c4a06a;
   --sl-ce-table-bar-index: #d63d8f;
-  
-  --sl-ce-color-success: #16a34a;
-  --sl-ce-color-success-fg: #166534;
-  --sl-ce-color-danger: #dc2626;
+
+  --sl-ce-color-on-accent: #0a0a0a;
+  --sl-ce-color-secondary-fg: color-mix(in srgb, #b65b35 82%, #0a0a0a);
+  --sl-ce-color-success-light: #e0faec;
+  --sl-ce-color-danger-light: #ffebec;
+  --sl-ce-color-info-light: #f0f9fd;
+  --sl-ce-color-success: #1a7544;
+  --sl-ce-color-success-fg: #1a7544;
+  --sl-ce-color-danger: #e93544;
   --sl-ce-color-danger-fg: #991b1b;
-  --sl-ce-color-warning: #d97706;
+  --sl-ce-color-warning: #f6b51e;
   --sl-ce-color-warning-fg: #92400e;
-  --sl-ce-color-info: #0284c7;
-  --sl-ce-color-info-fg: #075985;
-  --sl-ce-btn-radius: 0.375rem;
-  --sl-ce-badge-radius: 999px;
+  --sl-ce-color-info: #b6dff3;
+  --sl-ce-color-info-fg: #344c66;
+  --sl-ce-btn-radius: var(--sl-ce-radius-pill);
+  --sl-ce-badge-radius: var(--sl-ce-radius-full);
 }
 
 .sl-ce-tabs {
@@ -70,7 +93,7 @@ html,
   margin: 0;
   padding: var(--sl-ce-space-xs, 0.25rem);
   color: var(--sl-ce-color-text, #021c45);
-  background: var(--sl-ce-color-track, #edf2f7);
+  background: var(--sl-ce-color-track, #f5f7fa);
   border-radius: var(--sl-ce-radius-track, 0.5rem);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -97,15 +120,15 @@ html,
   grid-row: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.55rem 1rem;
+  gap: var(--sl-ce-space-xs);
+  padding: var(--sl-ce-space-sm) var(--sl-ce-space-md);
   list-style: none;
   border-radius: var(--sl-ce-radius-pill, 0.375rem);
-  color: var(--sl-ce-color-text-muted, #555555);
+  color: var(--sl-ce-color-text-muted, #4a6896);
   background: transparent;
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: var(--sl-ce-line-height-small);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -136,7 +159,8 @@ html,
 }
 
 .sl-ce-tabs__tab:focus-visible {
-  box-shadow: var(--sl-ce-focus-ring, 0 0 0 3px rgba(2, 28, 69, 0.25));
+  outline: 2px solid var(--sl-ce-color-text-muted, #4a6896);
+  outline-offset: -2px;
   color: var(--sl-ce-color-text, #021c45);
 }
 
@@ -144,22 +168,22 @@ html,
   background: var(--sl-ce-color-surface, #ffffff);
   color: var(--sl-ce-color-primary, #021c45);
   font-weight: 600;
-  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px rgba(0, 0, 0, 0.08));
+  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px #0a0d1408);
 }
 
 .sl-ce-tabs__panel {
   box-sizing: border-box;
-  
+
   grid-row: 2;
   grid-column: 1 / -1;
   margin: 0;
   padding: var(--sl-ce-space-lg, 1.25rem);
   background: var(--sl-ce-color-surface, #ffffff);
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb);
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea);
   border-radius: var(--sl-ce-radius-track, 0.5rem);
   box-shadow: var(--sl-ce-shadow-panel, none);
-  color: var(--sl-ce-color-text-muted, #555555);
-  font-size: 0.95rem;
+  color: var(--sl-ce-color-text-muted, #4a6896);
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-tabs__item:not([open]) > .sl-ce-tabs__panel {
@@ -168,17 +192,18 @@ html,
 
 .sl-ce-tabs__panel h4 {
   margin: 0 0 0.75rem;
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
+  line-height: var(--sl-ce-line-height-label);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--sl-ce-color-text-muted, #555555);
+  color: var(--sl-ce-color-text-muted, #4a6896);
 }
 
 .sl-ce-tabs__panel p {
   margin: 0;
-  color: var(--sl-ce-color-text-muted, #555555);
-  font-size: 0.95rem;
+  color: var(--sl-ce-color-text-muted, #4a6896);
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-accordion {
@@ -241,9 +266,9 @@ html,
 .sl-ce-accordion__title {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: 0.9375rem;
+  font-size: var(--sl-ce-font-size-body);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--sl-ce-line-height-body);
   color: var(--sl-ce-color-primary);
 }
 
@@ -266,7 +291,7 @@ html,
 .sl-ce-accordion__panel {
   padding: var(--sl-ce-space-md) var(--sl-ce-accordion-trigger-px) var(--sl-ce-space-lg);
   color: var(--sl-ce-color-text-muted);
-  font-size: 0.95rem;
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-accordion__panel > :first-child {
@@ -395,7 +420,7 @@ html,
 
 .sl-ce-table__description {
   margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   color: var(--sl-ce-color-text-muted);
   line-height: 1.4;
 }
@@ -423,7 +448,7 @@ html,
 }
 
 .sl-ce-table__th {
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -451,7 +476,7 @@ html,
   padding: var(--sl-ce-space-lg) var(--_sl-ce-table-px);
   text-align: center;
   color: var(--sl-ce-color-text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--sl-ce-font-size-body);
 }
 
 .sl-ce-table__tfoot .sl-ce-table__td {
@@ -463,8 +488,8 @@ html,
 .sl-ce-table__badge {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: var(--sl-ce-radius-full);
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 600;
   line-height: 1.3;
   background: var(--sl-ce-color-track);
@@ -472,18 +497,18 @@ html,
 }
 
 .sl-ce-table__badge--success {
-  background: color-mix(in srgb, #16a34a 14%, var(--sl-ce-color-surface));
-  color: #166534;
+  background: var(--sl-ce-color-success-light);
+  color: var(--sl-ce-color-success-fg);
 }
 
 .sl-ce-table__badge--warning {
-  background: color-mix(in srgb, #d97706 16%, var(--sl-ce-color-surface));
-  color: #92400e;
+  background: color-mix(in srgb, var(--sl-ce-color-warning) 16%, var(--sl-ce-color-surface));
+  color: var(--sl-ce-color-warning-fg);
 }
 
 .sl-ce-table__badge--danger {
-  background: color-mix(in srgb, #dc2626 14%, var(--sl-ce-color-surface));
-  color: #991b1b;
+  background: var(--sl-ce-color-danger-light);
+  color: var(--sl-ce-color-danger-fg);
 }
 
 .sl-ce-table__badge--muted {
@@ -560,15 +585,15 @@ html,
 }
 
 .sl-ce-table__row--success .sl-ce-table__td {
-  background: color-mix(in srgb, #16a34a 8%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-success) 8%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-table__row--warning .sl-ce-table__td {
-  background: color-mix(in srgb, #d97706 10%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-warning) 10%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-table__row--danger .sl-ce-table__td {
-  background: color-mix(in srgb, #dc2626 8%, var(--sl-ce-color-surface));
+  background: color-mix(in srgb, var(--sl-ce-color-danger) 8%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-table--xs {
@@ -733,14 +758,14 @@ html,
 .sl-ce-expand__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0;
+  gap: var(--sl-ce-space-sm);
+  padding: var(--sl-ce-space-xs) 0;
   list-style: none;
   cursor: pointer;
   color: var(--sl-ce-color-primary);
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--sl-ce-line-height-small);
   user-select: none;
 }
 
@@ -872,7 +897,7 @@ html,
 
 .sl-ce-expand--button > .sl-ce-expand__trigger {
   display: inline-flex;
-  padding: 0.5rem 0.9rem;
+  padding: var(--sl-ce-space-sm) var(--sl-ce-space-md);
   border: 1px solid var(--sl-ce-color-border);
   border-radius: var(--sl-ce-radius-pill);
   background: var(--sl-ce-color-surface);
@@ -894,11 +919,13 @@ html,
 
 .sl-ce-badge {
   --_sl-ce-badge-bg: var(--sl-ce-color-primary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-primary);
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-primary);
   --_sl-ce-badge-py: 0.15rem;
   --_sl-ce-badge-px: 0.5rem;
   --_sl-ce-badge-fs: 0.6875rem;
+  --_sl-ce-badge-soft-bg: color-mix(in srgb, var(--_sl-ce-badge-bg) 14%, var(--sl-ce-color-surface));
   --_sl-ce-badge-radius: var(--sl-ce-badge-radius);
 
   display: inline-flex;
@@ -943,37 +970,45 @@ a.sl-ce-badge:focus-visible {
 
 .sl-ce-badge--primary {
   --_sl-ce-badge-bg: var(--sl-ce-color-primary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-primary);
 }
 
 .sl-ce-badge--secondary {
   --_sl-ce-badge-bg: var(--sl-ce-color-secondary);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-secondary-fg);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-secondary);
 }
 
 .sl-ce-badge--success {
   --_sl-ce-badge-bg: var(--sl-ce-color-success);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-success-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-success-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-surface);
   --_sl-ce-badge-border: var(--sl-ce-color-success);
 }
 
 .sl-ce-badge--danger {
   --_sl-ce-badge-bg: var(--sl-ce-color-danger);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-danger-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-danger-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-danger);
 }
 
 .sl-ce-badge--warning {
   --_sl-ce-badge-bg: var(--sl-ce-color-warning);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-warning-fg);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-warning);
 }
 
 .sl-ce-badge--info {
   --_sl-ce-badge-bg: var(--sl-ce-color-info);
-  --_sl-ce-badge-fg: #ffffff;
+  --_sl-ce-badge-text: var(--sl-ce-color-info-fg);
+  --_sl-ce-badge-soft-bg: var(--sl-ce-color-info-light);
+  --_sl-ce-badge-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-badge-border: var(--sl-ce-color-info);
 }
 
@@ -985,50 +1020,26 @@ a.sl-ce-badge:focus-visible {
 
 .sl-ce-badge--outline {
   background: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   border-color: var(--_sl-ce-badge-border);
 }
 
 .sl-ce-badge--ghost {
   background: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   border-color: transparent;
 }
 
 .sl-ce-badge--soft {
-  background: color-mix(in srgb, var(--_sl-ce-badge-bg) 14%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-badge-border);
+  background: var(--_sl-ce-badge-soft-bg);
+  color: var(--_sl-ce-badge-text);
   border-color: transparent;
-}
-
-.sl-ce-badge--soft.sl-ce-badge--success {
-  color: var(--sl-ce-color-success-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--danger {
-  color: var(--sl-ce-color-danger-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--warning {
-  color: var(--sl-ce-color-warning-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--info {
-  color: var(--sl-ce-color-info-fg);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--primary {
-  color: var(--sl-ce-color-primary);
-}
-
-.sl-ce-badge--soft.sl-ce-badge--secondary {
-  color: color-mix(in srgb, var(--sl-ce-color-secondary) 70%, #000);
 }
 
 .sl-ce-badge--link {
   background: transparent;
   border-color: transparent;
-  color: var(--_sl-ce-badge-border);
+  color: var(--_sl-ce-badge-text);
   padding-inline: 0.15rem;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -1082,7 +1093,7 @@ a.sl-ce-badge--ghost:hover {
 }
 
 .sl-ce-badge--pill {
-  --_sl-ce-badge-radius: 999px;
+  --_sl-ce-badge-radius: var(--sl-ce-radius-full);
 }
 
 .sl-ce-badge--rounded {
@@ -1095,7 +1106,8 @@ a.sl-ce-badge--ghost:hover {
 
 .sl-ce-button {
   --_sl-ce-btn-bg: var(--sl-ce-color-primary);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-primary);
+  --_sl-ce-btn-fg: var(--sl-ce-color-surface);
   --_sl-ce-btn-border: var(--sl-ce-color-primary);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-primary) 88%, #000);
   --_sl-ce-btn-py: 0.45rem;
@@ -1152,42 +1164,47 @@ a.sl-ce-badge--ghost:hover {
 
 .sl-ce-button--primary {
   --_sl-ce-btn-bg: var(--sl-ce-color-primary);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-fg: var(--sl-ce-color-surface);
   --_sl-ce-btn-border: var(--sl-ce-color-primary);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-primary) 86%, #000);
 }
 
 .sl-ce-button--secondary {
   --_sl-ce-btn-bg: var(--sl-ce-color-secondary);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-secondary-fg);
+  --_sl-ce-btn-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-btn-border: var(--sl-ce-color-secondary);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-secondary) 86%, #000);
 }
 
 .sl-ce-button--success {
   --_sl-ce-btn-bg: var(--sl-ce-color-success);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-success-fg);
+  --_sl-ce-btn-fg: var(--sl-ce-color-surface);
   --_sl-ce-btn-border: var(--sl-ce-color-success);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-success) 86%, #000);
 }
 
 .sl-ce-button--danger {
   --_sl-ce-btn-bg: var(--sl-ce-color-danger);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-danger-fg);
+  --_sl-ce-btn-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-btn-border: var(--sl-ce-color-danger);
-  --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-danger) 86%, #000);
+  --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-danger) 88%, var(--sl-ce-color-surface));
 }
 
 .sl-ce-button--warning {
   --_sl-ce-btn-bg: var(--sl-ce-color-warning);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-warning-fg);
+  --_sl-ce-btn-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-btn-border: var(--sl-ce-color-warning);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-warning) 86%, #000);
 }
 
 .sl-ce-button--info {
   --_sl-ce-btn-bg: var(--sl-ce-color-info);
-  --_sl-ce-btn-fg: #ffffff;
+  --_sl-ce-btn-text: var(--sl-ce-color-info-fg);
+  --_sl-ce-btn-fg: var(--sl-ce-color-on-accent);
   --_sl-ce-btn-border: var(--sl-ce-color-info);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-info) 86%, #000);
 }
@@ -1200,41 +1217,41 @@ a.sl-ce-badge--ghost:hover {
 
 .sl-ce-button--outline {
   background: transparent;
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
   border-color: var(--_sl-ce-btn-border);
 }
 
 .sl-ce-button--outline:hover {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg) 10%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
 }
 
 .sl-ce-button--ghost {
   background: transparent;
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
   border-color: transparent;
 }
 
 .sl-ce-button--ghost:hover {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg) 12%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
 }
 
 .sl-ce-button--soft {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg) 14%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
   border-color: transparent;
 }
 
 .sl-ce-button--soft:hover {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg) 22%, var(--sl-ce-color-surface));
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
 }
 
 .sl-ce-button--link {
   background: transparent;
   border-color: transparent;
-  color: var(--_sl-ce-btn-border);
+  color: var(--_sl-ce-btn-text);
   padding-inline: 0.15rem;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -1244,34 +1261,6 @@ a.sl-ce-badge--ghost:hover {
 .sl-ce-button--link:hover {
   background: transparent;
   color: var(--sl-ce-color-secondary);
-}
-
-.sl-ce-button--soft.sl-ce-button--success,
-.sl-ce-button--outline.sl-ce-button--success,
-.sl-ce-button--ghost.sl-ce-button--success,
-.sl-ce-button--link.sl-ce-button--success {
-  color: var(--sl-ce-color-success-fg);
-}
-
-.sl-ce-button--soft.sl-ce-button--danger,
-.sl-ce-button--outline.sl-ce-button--danger,
-.sl-ce-button--ghost.sl-ce-button--danger,
-.sl-ce-button--link.sl-ce-button--danger {
-  color: var(--sl-ce-color-danger-fg);
-}
-
-.sl-ce-button--soft.sl-ce-button--warning,
-.sl-ce-button--outline.sl-ce-button--warning,
-.sl-ce-button--ghost.sl-ce-button--warning,
-.sl-ce-button--link.sl-ce-button--warning {
-  color: var(--sl-ce-color-warning-fg);
-}
-
-.sl-ce-button--soft.sl-ce-button--info,
-.sl-ce-button--outline.sl-ce-button--info,
-.sl-ce-button--ghost.sl-ce-button--info,
-.sl-ce-button--link.sl-ce-button--info {
-  color: var(--sl-ce-color-info-fg);
 }
 
 .sl-ce-button--xs {
@@ -1315,7 +1304,7 @@ a.sl-ce-badge--ghost:hover {
 }
 
 .sl-ce-button--pill {
-  --_sl-ce-btn-radius: 999px;
+  --_sl-ce-btn-radius: var(--sl-ce-radius-full);
 }
 
 .sl-ce-button--square {
@@ -1348,7 +1337,7 @@ a.sl-ce-badge--ghost:hover {
 
 .sl-ce-traits__description {
   margin: 0 0 0.85rem;
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   color: var(--sl-ce-color-text-muted);
   line-height: 1.4;
 }
@@ -1403,14 +1392,14 @@ a.sl-ce-badge--ghost:hover {
 }
 
 .sl-ce-traits__name {
-  font-size: 0.875rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 700;
   color: var(--sl-ce-color-primary);
   line-height: 1.25;
 }
 
 .sl-ce-traits__ebv {
-  font-size: 0.8125rem;
+  font-size: var(--sl-ce-font-size-small);
   font-weight: 500;
   color: var(--sl-ce-color-text-muted);
   line-height: 1.25;
@@ -1429,7 +1418,7 @@ a.sl-ce-badge--ghost:hover {
   width: 100%;
   height: 0.55rem;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--sl-ce-radius-full);
   background: var(--sl-ce-table-bar-track);
 }
 
@@ -1444,14 +1433,14 @@ a.sl-ce-badge--ghost:hover {
 
 .sl-ce-traits__perc {
   margin: 0.25rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   font-weight: 500;
   color: var(--sl-ce-color-text-muted);
   line-height: 1.2;
 }
 
 .sl-ce-traits__acc {
-  font-size: 0.75rem;
+  font-size: var(--sl-ce-font-size-label);
   color: var(--sl-ce-color-text-muted);
 }
 
@@ -1476,12 +1465,25 @@ a.sl-ce-badge--ghost:hover {
 .sl-ce-table,
 .sl-ce-traits,
 .sl-ce-expand,
+.sl-ce-badge,
+.sl-ce-badge-group,
+.sl-ce-button,
+.sl-ce-button-group {
+  font-family: var(--sl-ce-font-family, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
+.sl-ce-tabs,
+.sl-ce-accordion,
+.sl-ce-table,
+.sl-ce-traits,
+.sl-ce-expand,
 .sl-ce-badge-group,
 .sl-ce-button-group {
   box-sizing: border-box;
   max-width: 100%;
   color: var(--sl-ce-color-text, #021c45);
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: var(--sl-ce-line-height-body, 1.5rem);
   text-align: left;
   -webkit-text-size-adjust: 100%;
 }
@@ -1583,8 +1585,8 @@ a.sl-ce-tabs__tab:hover {
 }
 
 .sl-ce-tabs {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-tabs .sl-ce-tabs__item {
@@ -1603,11 +1605,10 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-tabs .sl-ce-tabs__tab {
   grid-row: 1;
   list-style: none !important;
-  color: var(--sl-ce-color-text-muted, #555555) !important;
+  color: var(--sl-ce-color-text-muted, #4a6896) !important;
   background: transparent !important;
   border: none !important;
   font-weight: 500;
-  box-shadow: none;
 }
 
 .sl-ce-tabs .sl-ce-tabs__tab::-webkit-details-marker {
@@ -1625,14 +1626,14 @@ a.sl-ce-tabs__tab:hover {
   color: #021c45 !important;
   color: var(--sl-ce-color-primary, #021c45) !important;
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--sl-ce-shadow-pill, 0 1px 2px #0a0d1408);
 }
 
 .sl-ce-tabs .sl-ce-tabs__panel {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
   color: var(--sl-ce-color-text, #021c45);
 }
 
@@ -1645,37 +1646,37 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-accordion.sl-ce-accordion--bordered {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
-  border-radius: 0.5rem !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
+  border-radius: var(--sl-ce-radius-track, 0.5rem) !important;
   overflow: hidden;
 }
 
 .sl-ce-accordion.sl-ce-accordion--separated .sl-ce-accordion__item {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
 }
 
 .sl-ce-accordion .sl-ce-accordion__trigger:hover,
 .sl-ce-accordion .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-expand.sl-ce-expand--bordered {
   background: #ffffff !important;
   background: var(--sl-ce-color-surface, #ffffff) !important;
-  border: 1px solid #e5e7eb !important;
-  border: 1px solid var(--sl-ce-color-border, #e5e7eb) !important;
-  border-radius: 0.5rem !important;
+  border: 1px solid #e1e4ea !important;
+  border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
+  border-radius: var(--sl-ce-radius-track, 0.5rem) !important;
   overflow: hidden;
 }
 
 .sl-ce-expand.sl-ce-expand--bordered > .sl-ce-expand__trigger {
-  background: #edf2f7 !important;
-  background: var(--sl-ce-color-track, #edf2f7) !important;
+  background: #f5f7fa !important;
+  background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
 
 .sl-ce-accordion .sl-ce-accordion__trigger,
@@ -1698,7 +1699,7 @@ a.sl-ce-tabs__tab:hover {
 }
 
 .sl-ce-expand .sl-ce-expand__trigger:hover {
-  color: var(--sl-ce-color-secondary, #cd7854) !important;
+  color: var(--sl-ce-color-secondary-fg) !important;
 }
 
 .sl-ce-table .sl-ce-table__grid {
@@ -1721,7 +1722,7 @@ a.sl-ce-tabs__tab:hover {
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__grid,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__th,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__td {
-  border-color: var(--sl-ce-color-border, #e5e7eb);
+  border-color: var(--sl-ce-color-border, #e1e4ea);
 }
 
 a.sl-ce-badge,
@@ -1730,7 +1731,7 @@ span.sl-ce-badge,
   text-decoration: none !important;
   color: var(--_sl-ce-badge-fg, #ffffff) !important;
   background: var(--_sl-ce-badge-bg, #021c45) !important;
-  border-color: var(--_sl-ce-badge-border, #021c45) !important;
+  border-color: var(--_sl-ce-badge-text, #021c45) !important;
 }
 
 a.sl-ce-button,
@@ -1751,25 +1752,25 @@ button.sl-ce-button:hover,
 
 .sl-ce-badge.sl-ce-badge--outline {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
-  border-color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
+  border-color: var(--_sl-ce-badge-text, #021c45) !important;
 }
 
 .sl-ce-badge.sl-ce-badge--ghost {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-badge.sl-ce-badge--soft {
-  background: color-mix(in srgb, var(--_sl-ce-badge-bg, #021c45) 14%, #ffffff) !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  background: var(--_sl-ce-badge-soft-bg) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-badge.sl-ce-badge--link {
   background: transparent !important;
-  color: var(--_sl-ce-badge-border, #021c45) !important;
+  color: var(--_sl-ce-badge-text, #021c45) !important;
   border-color: transparent !important;
   text-decoration: underline !important;
   text-underline-offset: 0.15em;
@@ -1777,48 +1778,26 @@ button.sl-ce-button:hover,
 
 .sl-ce-button.sl-ce-button--outline {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: var(--_sl-ce-btn-border, #021c45) !important;
 }
 
 .sl-ce-button.sl-ce-button--ghost {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-button.sl-ce-button--soft {
   background: color-mix(in srgb, var(--_sl-ce-btn-bg, #021c45) 12%, #ffffff) !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
 }
 
 .sl-ce-button.sl-ce-button--link {
   background: transparent !important;
-  color: var(--_sl-ce-btn-bg, #021c45) !important;
+  color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
-}
-
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--primary {
-  color: var(--sl-ce-color-primary, #021c45) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--success {
-  color: var(--sl-ce-color-success-fg, #166534) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--danger {
-  color: var(--sl-ce-color-danger-fg, #991b1b) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--warning {
-  color: var(--sl-ce-color-warning-fg, #92400e) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--info {
-  color: var(--sl-ce-color-info-fg, #075985) !important;
-}
-.sl-ce-badge.sl-ce-badge--soft.sl-ce-badge--secondary {
-  color: color-mix(in srgb, var(--sl-ce-color-secondary, #cd7854) 70%, #000) !important;
-}
-.sl-ce-badge.sl-ce-badge--link.sl-ce-badge--secondary {
-  color: var(--sl-ce-color-secondary, #cd7854) !important;
 }
 
 .sl-ce-traits .sl-ce-traits__rank {
