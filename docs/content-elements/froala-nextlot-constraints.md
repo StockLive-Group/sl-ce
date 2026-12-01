@@ -18,6 +18,6 @@ Use HTML and CSS. The integration excludes scripts, inline event handlers and `j
 
 Keep tokens on component roots as well as `:root` so embedded content can resolve them if the host isolates the root. Load `css/host.css` last through the source entry point, or use the [catalogue bundle](../../catalogue/stocklive-content-elements.css). Keep the font at `../fonts/plus-jakarta-sans.woff2` relative to the bundle URL.
 
-The [tab partial](../../partials/tabs/default.html) uses native disclosure semantics. Give every item in a group the same `name`, give each group on the page a distinct name, and set `open` on its default item. CSS Grid positions the summaries and `::details-content`. Authors can use the [author guide](author-guide.md) for paste-ready examples.
+The [tab partial](../../partials/tabs/default.html) uses native disclosure semantics. Give every item in a group the same `name`, give each group on the page a distinct name, and set `open` on its default item. CSS wraps the summaries above the full-width open panel. Selecting the open summary again closes it. Authors can use the [author guide](author-guide.md) for paste-ready examples.
 
 In the integration pass, check the saved and published HTML through both authoring paths, confirm any iframe source allowlist, and verify that the host preserves the component styles and can load the font.

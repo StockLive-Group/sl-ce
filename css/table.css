@@ -72,6 +72,14 @@
   white-space: nowrap;
 }
 
+.sl-ce-table thead .sl-ce-table__th {
+  background: var(--sl-ce-table-header-bg);
+  color: var(--sl-ce-table-header-text);
+  font-weight: 600;
+  line-height: var(--sl-ce-line-height-label);
+  letter-spacing: 0.0625em;
+}
+
 .sl-ce-table__td {
   font-size: inherit;
   color: var(--sl-ce-color-text);
@@ -255,6 +263,11 @@
 .sl-ce-table--sticky-header .sl-ce-table__scroll {
   max-height: var(--sl-ce-table-sticky-max-height);
   overflow: auto;
+}
+
+.sl-ce-table--sticky-header .sl-ce-table__scroll:focus-visible {
+  outline: 2px solid var(--sl-ce-color-text-muted);
+  outline-offset: -2px;
 }
 
 .sl-ce-table--sticky-header .sl-ce-table__th {

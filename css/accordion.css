@@ -1,7 +1,6 @@
-/* sl-ce-accordion — native <details>/<summary>, RRUI-inspired variants
+/* sl-ce-accordion — native <details>/<summary> with StockLive styling
    Variants (modifier on root): --default | --bordered | --separated | --flush | --ghost
    Chevron: --chevron-left (optional)
-   Exclusive one-open is out of scope (needs radio/JS).
 */
 
 /* Shared structure */
@@ -38,8 +37,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sl-ce-accordion__trigger,
-  .sl-ce-accordion__chevron {
+  .sl-ce-accordion__trigger {
     transition: none;
   }
 }
@@ -58,7 +56,7 @@
 }
 
 .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger {
-  background: color-mix(in srgb, var(--sl-ce-color-track) 65%, var(--sl-ce-color-surface));
+  background: var(--sl-ce-color-surface);
   font-weight: 600;
 }
 
@@ -72,19 +70,31 @@
 }
 
 .sl-ce-accordion__chevron {
-  flex: 0 0 auto;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-right: 0.15rem;
-  border-right: 2px solid var(--sl-ce-color-text-muted);
-  border-bottom: 2px solid var(--sl-ce-color-text-muted);
-  transform: rotate(45deg);
-  transition: transform 0.2s ease, border-color 0.15s ease;
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--sl-ce-radius-full);
+  background: var(--sl-ce-color-track);
+  color: var(--sl-ce-color-text-muted);
+}
+
+.sl-ce-accordion__chevron::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.sl-ce-accordion__item[open] > .sl-ce-accordion__trigger .sl-ce-accordion__chevron::before {
+  transform: translateY(1px) rotate(225deg);
 }
 
 .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger .sl-ce-accordion__chevron {
-  transform: rotate(225deg);
-  border-color: var(--sl-ce-color-secondary);
+  background: var(--sl-ce-color-primary);
+  color: var(--sl-ce-color-surface);
 }
 
 .sl-ce-accordion__panel {
@@ -107,11 +117,6 @@
   justify-content: flex-end;
 }
 
-.sl-ce-accordion--chevron-left .sl-ce-accordion__chevron {
-  margin-right: 0;
-  margin-left: 0.15rem;
-}
-
 /* ── Variants ───────────────────────────────────────────── */
 
 /* Default — dividers only, no outer frame */
@@ -126,7 +131,7 @@
 /* Bordered — shared outer border + item dividers (primary lot look) */
 .sl-ce-accordion--bordered {
   border: 1px solid var(--sl-ce-color-border);
-  border-radius: var(--sl-ce-radius-track);
+  border-radius: var(--sl-ce-radius-card);
   background: var(--sl-ce-color-surface);
   overflow: hidden;
 }
@@ -150,13 +155,13 @@
 
 .sl-ce-accordion--separated .sl-ce-accordion__item {
   border: 1px solid var(--sl-ce-color-border);
-  border-radius: var(--sl-ce-radius-track);
+  border-radius: var(--sl-ce-radius-card);
   background: var(--sl-ce-color-surface);
   overflow: hidden;
 }
 
-.sl-ce-accordion--separated .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger {
-  border-bottom: 1px solid var(--sl-ce-color-border);
+.sl-ce-accordion:is(.sl-ce-accordion--bordered, .sl-ce-accordion--separated) .sl-ce-accordion__item[open] > .sl-ce-accordion__panel {
+  border-top: 1px solid var(--sl-ce-color-border);
 }
 
 /* Flush — no borders or outer chrome */

@@ -141,22 +141,16 @@ a.sl-ce-tabs__tab:hover {
   display: contents;
 }
 
-.sl-ce-tabs .sl-ce-tabs__item::details-content {
-  grid-row: 2;
-  grid-column: 1 / -1;
-}
-
 .sl-ce-tabs .sl-ce-tabs__item:not([open])::details-content {
   display: none !important;
 }
 
 .sl-ce-tabs .sl-ce-tabs__tab {
-  grid-row: 1;
   list-style: none !important;
   color: var(--sl-ce-color-text-muted, #4a6896) !important;
   background: transparent !important;
   border: none !important;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sl-ce-tabs .sl-ce-tabs__tab::-webkit-details-marker {
@@ -186,7 +180,7 @@ a.sl-ce-tabs__tab:hover {
 }
 
 /* Accordion / expand — kill host summary markers & button chrome */
-.sl-ce-accordion .sl-ce-accordion__item,
+:where(.sl-ce-accordion) .sl-ce-accordion__item,
 .sl-ce-expand.sl-ce-expand {
   border: none;
   background: transparent;
@@ -197,7 +191,7 @@ a.sl-ce-tabs__tab:hover {
   background: var(--sl-ce-color-surface, #ffffff) !important;
   border: 1px solid #e1e4ea !important;
   border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
-  border-radius: var(--sl-ce-radius-track, 0.5rem) !important;
+  border-radius: var(--sl-ce-radius-card, 0.75rem) !important;
   overflow: hidden;
 }
 
@@ -208,8 +202,7 @@ a.sl-ce-tabs__tab:hover {
   border: 1px solid var(--sl-ce-color-border, #e1e4ea) !important;
 }
 
-.sl-ce-accordion .sl-ce-accordion__trigger:hover,
-.sl-ce-accordion .sl-ce-accordion__item[open] > .sl-ce-accordion__trigger {
+.sl-ce-accordion .sl-ce-accordion__trigger:hover {
   background: #f5f7fa !important;
   background: var(--sl-ce-color-track, #f5f7fa) !important;
 }
@@ -234,7 +227,6 @@ a.sl-ce-tabs__tab:hover {
   color: var(--sl-ce-color-text, #021c45);
   background: transparent;
   border: none;
-  box-shadow: none;
   font-weight: 600;
 }
 
@@ -269,6 +261,11 @@ a.sl-ce-tabs__tab:hover {
   font-size: inherit;
 }
 
+.sl-ce-table thead .sl-ce-table__th {
+  font-size: var(--sl-ce-font-size-label);
+  color: var(--sl-ce-table-header-text);
+}
+
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__grid,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__th,
 .sl-ce-table.sl-ce-table--bordered .sl-ce-table__td {
@@ -290,14 +287,14 @@ button.sl-ce-button,
 .sl-ce-button {
   text-decoration: none !important;
   color: var(--_sl-ce-btn-fg, #ffffff) !important;
-  background: var(--_sl-ce-btn-bg, #021c45) !important;
+  background: var(--_sl-ce-btn-fill, var(--_sl-ce-btn-bg, #021c45)) !important;
   border-color: var(--_sl-ce-btn-border, #021c45) !important;
 }
 
 a.sl-ce-button:hover,
 button.sl-ce-button:hover,
 .sl-ce-button:hover {
-  background: var(--_sl-ce-btn-hover, #021c45) !important;
+  background: var(--_sl-ce-btn-hover-fill, var(--_sl-ce-btn-hover, #021c45)) !important;
   color: var(--_sl-ce-btn-fg, #ffffff) !important;
 }
 
@@ -347,12 +344,8 @@ button.sl-ce-button:hover,
 }
 
 .sl-ce-button.sl-ce-button--link {
+  text-decoration: underline !important;
   background: transparent !important;
   color: var(--_sl-ce-btn-text, #021c45) !important;
   border-color: transparent !important;
-}
-
-/* Traits rank chips (already !important in traits.css — reinforce fg) */
-.sl-ce-traits .sl-ce-traits__rank {
-  color: #fff !important;
 }

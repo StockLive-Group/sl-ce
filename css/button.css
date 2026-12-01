@@ -1,6 +1,6 @@
 /* sl-ce-button — actions
    Variants: --solid (default) | --outline | --ghost | --soft | --link
-   Colors:   --primary (default) | --secondary | --success | --danger | --warning | --info
+   Colors:   --primary (default) | --neutral | --secondary | --success | --danger | --warning | --info
    Sizes:    --xs | --sm (default) | --base | --md | --lg | --xl
    Shapes:   --rounded (default) | --pill | --square
    Use <a> or <button>. External links: target="_blank" rel="noopener noreferrer"
@@ -24,7 +24,7 @@
   padding: var(--_sl-ce-btn-py) var(--_sl-ce-btn-px);
   border: 1px solid transparent;
   border-radius: var(--_sl-ce-btn-radius);
-  background: var(--_sl-ce-btn-bg);
+  background: var(--_sl-ce-btn-fill, var(--_sl-ce-btn-bg));
   color: var(--_sl-ce-btn-fg);
   font-family: inherit;
   font-size: var(--_sl-ce-btn-fs);
@@ -39,7 +39,7 @@
 }
 
 .sl-ce-button:hover {
-  background: var(--_sl-ce-btn-hover);
+  background: var(--_sl-ce-btn-hover-fill, var(--_sl-ce-btn-hover));
   color: var(--_sl-ce-btn-fg);
 }
 
@@ -71,6 +71,21 @@
   --_sl-ce-btn-fg: var(--sl-ce-color-surface);
   --_sl-ce-btn-border: var(--sl-ce-color-primary);
   --_sl-ce-btn-hover: color-mix(in srgb, var(--sl-ce-color-primary) 86%, #000);
+}
+
+/* Keep the solid action treatment separate from outlines and status colours. */
+.sl-ce-button--primary:not(:is(.sl-ce-button--outline, .sl-ce-button--ghost, .sl-ce-button--soft, .sl-ce-button--link)) {
+  --_sl-ce-btn-fill: var(--sl-ce-button-gradient);
+  --_sl-ce-btn-hover-fill: linear-gradient(90deg, #ce805e, #f9bca2);
+  --_sl-ce-btn-fg: var(--sl-ce-color-primary);
+  --_sl-ce-btn-border: transparent;
+}
+
+.sl-ce-button--neutral {
+  --_sl-ce-btn-bg: var(--sl-ce-color-track);
+  --_sl-ce-btn-fg: var(--sl-ce-color-primary);
+  --_sl-ce-btn-border: transparent;
+  --_sl-ce-btn-hover: var(--sl-ce-color-border);
 }
 
 .sl-ce-button--secondary {
@@ -116,7 +131,7 @@
 /* ── Variants ───────────────────────────────────────────── */
 
 .sl-ce-button--solid {
-  background: var(--_sl-ce-btn-bg);
+  background: var(--_sl-ce-btn-fill, var(--_sl-ce-btn-bg));
   color: var(--_sl-ce-btn-fg);
   border-color: transparent;
 }
@@ -190,15 +205,18 @@
 }
 
 .sl-ce-button--md {
-  --_sl-ce-btn-py: 0.55rem;
-  --_sl-ce-btn-px: 1.1rem;
-  --_sl-ce-btn-fs: 0.9375rem;
+  --_sl-ce-btn-py: calc(var(--sl-ce-space-3) - 1px);
+  --_sl-ce-btn-px: var(--sl-ce-space-md);
+  --_sl-ce-btn-fs: var(--sl-ce-font-size-body);
+  font-weight: 700;
 }
 
 .sl-ce-button--lg {
-  --_sl-ce-btn-py: 0.65rem;
-  --_sl-ce-btn-px: 1.25rem;
-  --_sl-ce-btn-fs: 1rem;
+  --_sl-ce-btn-py: calc(var(--sl-ce-space-3) - 1px);
+  --_sl-ce-btn-px: var(--sl-ce-space-md);
+  --_sl-ce-btn-fs: 1.125rem;
+  font-weight: 700;
+  line-height: var(--sl-ce-line-height-body);
 }
 
 .sl-ce-button--xl {

@@ -37,6 +37,7 @@ html,
   --sl-ce-color-text: #021c45;
   --sl-ce-color-text-muted: #4a6896;
   --sl-ce-radius-full: 999px;
+  --sl-ce-radius-card: 0.75rem;
   --sl-ce-radius-track: 0.5rem;
   --sl-ce-radius-pill: 0.375rem;
   --sl-ce-shadow-pill: 0 1px 2px #0a0d1408;
@@ -81,6 +82,9 @@ html,
   --sl-ce-color-warning-fg: #92400e;
   --sl-ce-color-info: #b6dff3;
   --sl-ce-color-info-fg: #344c66;
-  --sl-ce-btn-radius: var(--sl-ce-radius-pill);
+  --sl-ce-table-header-bg: #e9f5fb; /* Sky at 30% over White */
+  --sl-ce-table-header-text: #344c66;
+  --sl-ce-button-gradient: linear-gradient(90deg, var(--sl-ce-color-secondary), #f8ae8f);
+  --sl-ce-btn-radius: var(--sl-ce-radius-card);
   --sl-ce-badge-radius: var(--sl-ce-radius-full);
 }

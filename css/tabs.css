@@ -2,16 +2,13 @@
    Native disclosure behavior works with details, summary, name and open.
    Unique name= per group (e.g. name="lot-1-tabs"). Put open on the default item.
 
-   Layout: display:contents lifts summaries + ::details-content into the parent
-   grid so tab pills stay on row 1 in a stable order and the open panel spans row 2.
+   The summaries wrap before the open panel, which occupies its own full-width row.
 */
 .sl-ce-tabs {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(8, max-content);
-  grid-template-rows: auto auto;
-  justify-content: start;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   column-gap: var(--sl-ce-space-xs, 0.25rem);
   row-gap: var(--sl-ce-space-md, 1rem);
   margin: 0;
@@ -19,8 +16,6 @@
   color: var(--sl-ce-color-text, #021c45);
   background: var(--sl-ce-color-track, #f5f7fa);
   border-radius: var(--sl-ce-radius-track, 0.5rem);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .sl-ce-tabs__item {
@@ -31,10 +26,11 @@
   color: inherit;
 }
 
-/* Chrome/Safari slot the panel through ::details-content — place that on row 2 */
+/* Browsers that expose the disclosure content box use it as the flex item. */
 .sl-ce-tabs__item::details-content {
-  grid-row: 2;
-  grid-column: 1 / -1;
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
 }
 
 .sl-ce-tabs__item:not([open])::details-content {
@@ -42,9 +38,12 @@
 }
 
 .sl-ce-tabs__tab {
-  grid-row: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 2.75rem;
+  box-sizing: border-box;
   gap: var(--sl-ce-space-xs);
   padding: var(--sl-ce-space-sm) var(--sl-ce-space-md);
   list-style: none;
@@ -52,9 +51,9 @@
   color: var(--sl-ce-color-text-muted, #4a6896);
   background: transparent;
   font-size: var(--sl-ce-font-size-small);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--sl-ce-line-height-small);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   cursor: pointer;
   user-select: none;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -98,9 +97,11 @@
 
 .sl-ce-tabs__panel {
   box-sizing: border-box;
-  /* Fallback when ::details-content is unsupported: still try to span row 2 */
-  grid-row: 2;
-  grid-column: 1 / -1;
+  /* The panel itself is the flex item in browsers without ::details-content. */
+  order: 1;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: var(--sl-ce-space-lg, 1.25rem);
   background: var(--sl-ce-color-surface, #ffffff);
