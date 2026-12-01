@@ -1,0 +1,126 @@
+/* Opt in around a Combined Lot without styling the host's own lot layout. */
+.sl-ce-combined-lot {
+  font-family: var(--sl-ce-font-family);
+  line-height: 1.45;
+  color: var(--sl-ce-color-text);
+}
+
+.sl-ce-combined-lot,
+.sl-ce-combined-lot *,
+.sl-ce-combined-lot *::before,
+.sl-ce-combined-lot *::after {
+  box-sizing: border-box;
+}
+
+.sl-ce-combined-lot .lot {
+  display: grid;
+  grid-template-columns: minmax(240px, 32%) 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  padding: 1rem 0;
+  background: #fff;
+  border-bottom: 1px solid #e8ecef;
+}
+
+.sl-ce-combined-lot .lot__media {
+  margin: 0;
+  position: relative;
+}
+
+.sl-ce-combined-lot .lot__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  background: #dbe3e8;
+}
+
+.sl-ce-combined-lot .lot__body {
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.sl-ce-combined-lot .lot__number {
+  margin: 0 0 0.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #021c45;
+}
+
+.sl-ce-combined-lot .lot__title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #021c45;
+}
+
+.sl-ce-combined-lot .lot__badges {
+  margin: 0 0 1rem;
+}
+
+.sl-ce-combined-lot .lot-dl {
+  margin: 0;
+}
+
+.sl-ce-combined-lot .lot-dl--before-ce {
+  margin-bottom: 1.25rem;
+}
+
+.sl-ce-combined-lot .lot-ce + .lot-ce {
+  margin-top: 1.5rem;
+}
+
+.sl-ce-combined-lot .lot-dl div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.sl-ce-combined-lot .lot-dl dt {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sl-ce-combined-lot .lot-dl dd {
+  margin: 0;
+  color: #021c45;
+}
+
+.sl-ce-combined-lot .lot-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.sl-ce-combined-lot .lot-copy a {
+  color: #1c608e;
+}
+
+.sl-ce-combined-lot .lot-copy--muted {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #7c8791;
+}
+
+@media (max-width: 720px) {
+  .sl-ce-combined-lot .lot {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .sl-ce-combined-lot .lot__media img {
+    max-height: 260px;
+  }
+
+  .sl-ce-combined-lot .lot-dl div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}

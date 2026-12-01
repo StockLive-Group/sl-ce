@@ -150,3 +150,9 @@ Prefer `<a>` for navigation with `target="_blank" rel="noopener noreferrer"` for
 ## Local
 
 Open `index.html` in a browser, or serve the folder with any static file server.
+
+## Cloudflare Pages CDN
+
+Connect this repository to a Cloudflare Pages project and use `master` as the production branch. Choose no framework preset, set the build command to `python3 scripts/build-cdn.py`, and set the output directory to `dist`. The build publishes the generated bundle and its font. NextLot can load `/stocklive-content-elements.css` from the project's production domain.
+
+The optional Combined Lot layout applies inside an `sl-ce-combined-lot` wrapper.
