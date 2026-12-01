@@ -98,9 +98,9 @@ Compact list — not a table. Each row: trait name, EBV, Top% badge, progress ba
 |-------|------|
 | `sl-ce-traits` | Trait profile list |
 | `sl-ce-traits--dense` | Tighter vertical rhythm |
-| `sl-ce-traits__item--calving` … `--index` | Tone for bar + badge |
+| `sl-ce-traits__item--calving` … `--index` | Trait category colour for the bar |
 
-Set `--sl-ce-percentile` (0–100) on each `.sl-ce-traits__item`. Top% badge ≈ `100 − percentile`.
+Set `--sl-ce-percentile` (0–100) on each `.sl-ce-traits__item`. Top% badge ≈ `100 − percentile`. Apply `sl-ce-traits__rank--top-1`, `--top-5`, `--top-10`, `--top-20`, or `--top-30` for the smallest band that includes the displayed percentage. Higher percentages use the neutral chip.
 
 ## Expand (show more)
 
@@ -130,7 +130,8 @@ Prefer `<a>` for navigation with `target="_blank" rel="noopener noreferrer"` for
 | Class | Look |
 |-------|------|
 | `sl-ce-button--solid` / `--outline` / `--ghost` / `--soft` / `--link` | Variants |
-| `sl-ce-button--primary` … `--info` | Colors |
+| `sl-ce-button--primary` / `--neutral` | Clay gradient and Neutral 50 solid actions |
+| `sl-ce-button--secondary` … `--info` | Accent and status colours |
 | `sl-ce-button--xs` … `--xl` | Sizes |
 | `sl-ce-button--rounded` / `--pill` / `--square` | Shapes |
 | `sl-ce-button--full` | Full width |

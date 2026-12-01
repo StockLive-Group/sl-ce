@@ -89,10 +89,13 @@
   line-height: 1.25;
 }
 
-.sl-ce-traits__rank {
+.sl-ce-traits .sl-ce-traits__rank {
   flex: 0 0 auto;
-  background: var(--sl-ce-trait-color) !important;
-  color: #fff !important;
+  background: var(--sl-ce-ebv-bg, var(--sl-ce-color-track)) !important;
+  color: var(--sl-ce-ebv-fg, var(--sl-ce-color-primary)) !important;
+  padding: 0.125rem var(--sl-ce-space-sm);
+  font-size: var(--sl-ce-font-size-label);
+  line-height: var(--sl-ce-line-height-label);
   border-color: transparent !important;
 }
 
@@ -129,7 +132,18 @@
   color: var(--sl-ce-color-text-muted);
 }
 
-/* Tones — bar + badge share --sl-ce-trait-color */
+/* EBV chip bands are independent from the trait category used for the bar. */
+.sl-ce-traits__rank--top-1 {
+  --sl-ce-ebv-bg: #0a0a0a;
+  --sl-ce-ebv-fg: #faf7e3;
+}
+
+.sl-ce-traits__rank--top-5 { --sl-ce-ebv-bg: #ccccff; }
+.sl-ce-traits__rank--top-10 { --sl-ce-ebv-bg: #9bc2e6; }
+.sl-ce-traits__rank--top-20 { --sl-ce-ebv-bg: #c6e0b4; }
+.sl-ce-traits__rank--top-30 { --sl-ce-ebv-bg: #ccffff; }
+
+/* Trait category colours for the bars */
 .sl-ce-traits__item--calving { --sl-ce-trait-color: var(--sl-ce-color-success); }
 .sl-ce-traits__item--growth { --sl-ce-trait-color: var(--sl-ce-color-primary); }
 .sl-ce-traits__item--maternal { --sl-ce-trait-color: var(--sl-ce-table-bar-maternal); }
